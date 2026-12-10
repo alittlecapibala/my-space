@@ -301,7 +301,7 @@ $("authForm").addEventListener("submit",async e=>{
  e.preventDefault();const email=$("authEmail").value.trim(),password=$("authPassword").value;$("authSubmit").disabled=true;$("authMessage").textContent="正在处理，请稍候…";
  try{
   if(authMode==="signup"){
-   const {data:result,error}=await supabaseClient.auth.signUp({email,password});
+   const {data:result,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://alittlecapibala.github.io/my-space/"}});
    if(error)throw error;
    if(result.session){await enterApp(result.session.user)}
    else{$("authMessage").textContent="注册申请已提交！请打开邮箱，点击 Supabase 发来的确认链接，然后回来使用登录功能。"}

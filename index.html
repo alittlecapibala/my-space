@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="MY SPACE：个人项目与生活管理中心。跨设备同步你的项目、任务与生活安排。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY SPACE">
 <title>MY SPACE - 个人管理中心</title>
 <style>
 :root{--bg:#f4f5f7;--panel:#fff;--text:#202938;--muted:#8993a3;--accent:#b69a70;--navy:#101827;--line:#e9ebef;--green:#329b76}
@@ -51,6 +58,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{display:
   <div class="auth-card">
     <div class="auth-logo">MY SPACE</div>
     <p>你的个人项目与生活管理中心。登录后，你的数据将保存到自己的云端空间。</p>
+    <button class="btn gold" id="installAppBtn" type="button" style="width:100%;margin:8px 0 4px">安装 MY SPACE 到手机</button>
+    <div class="small" id="installHint" style="text-align:center;line-height:1.7;margin-bottom:12px">可安装到手机桌面，像普通 App 一样打开。</div>
     <div class="auth-switch">
       <button class="btn gold" id="showLogin">登录</button>
       <button class="btn light" id="showSignup">注册账号</button>
@@ -343,6 +352,45 @@ setAuthMode("login");
 })();
 supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){currentUser=null;$("appLayout").hidden=true;$("authGate").style.display="flex"}
+});
+
+// PWA：注册 Service Worker。只缓存本站页面，不缓存 Supabase API 或用户私密数据。
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('MY SPACE PWA ready'))
+      .catch(err => console.warn('PWA service worker registration failed:', err));
+  });
+}
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installAppBtn');
+const installHint = document.getElementById('installHint');
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.textContent = '安装 MY SPACE 到手机';
+});
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+  if (installButton) installButton.textContent = 'MY SPACE 已安装';
+  if (installButton) installButton.disabled = true;
+  if (installHint) installHint.textContent = '你正在使用已安装的 MY SPACE。';
+}
+if (installButton) installButton.addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    installHint.textContent = choice.outcome === 'accepted' ? '已开始安装 MY SPACE。' : '你可以稍后再次安装。';
+    deferredInstallPrompt = null;
+    return;
+  }
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua)) {
+    installHint.textContent = 'iPhone：点击浏览器的“分享”按钮，再选择“添加到主屏幕”。';
+  } else if (/android/i.test(ua)) {
+    installHint.textContent = '安卓：打开浏览器右上角菜单，选择“安装应用”或“添加到主屏幕”。';
+  } else {
+    installHint.textContent = '请使用 Chrome 或 Edge 浏览器打开 MY SPACE，再从浏览器菜单选择“安装 MY SPACE”。';
+  }
 });
 </script>
 </body>

@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>MY SPACE - 个人管理中心</title>
+<style>
+:root {
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --text:#202938;
+  --muted:#8993a3;
+  --accent:#b69a70;
+  --navy:#101827;
+  --line:#e9ebef;
+  --green:#329b76;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:230px;background:var(--navy);color:white;
+  padding:28px 17px;flex-shrink:0;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:3px;margin:5px 10px}
+.logo-sub{font-size:10px;color:#8994a7;letter-spacing:2px;margin:8px 10px 35px}
+.nav-label{font-size:10px;color:#778398;margin:24px 12px 10px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;
+  border:0;background:transparent;color:#b8c0ce;
+  padding:13px 12px;border-radius:10px;text-align:left;
+  margin:4px 0;font-size:14px;
+}
+.nav-btn.active,.nav-btn:hover{background:#27364b;color:white}
+.main{flex:1;min-width:0;padding:30px 4%;max-width:1500px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:10px}
+h1{font-size:26px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px}
+.date{font-size:12px;color:var(--muted)}
+.section{display:none}
+.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:19px;min-width:0;
+}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:30px;font-weight:750;margin:13px 0 5px}
+.stat-note{font-size:11px;color:var(--muted)}
+.section-title{font-size:17px;font-weight:700;margin:24px 0 14px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-card{background:white;border:1px solid var(--line);padding:20px;border-radius:15px}
+.project-head{display:flex;justify-content:space-between;gap:10px}
+.project-name{font-weight:700;font-size:16px}
+.project-desc{font-size:12px;color:var(--muted);margin-top:7px}
+.progress{height:7px;background:#edf0f2;border-radius:10px;margin:18px 0 10px;overflow:hidden}
+.progress-bar{height:100%;background:var(--accent);border-radius:10px}
+.small{font-size:11px;color:var(--muted)}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#f1eee8;color:#94784d;white-space:nowrap}
+.btn{
+  border:0;border-radius:9px;padding:10px 15px;
+  background:var(--navy);color:white;font-size:12px;
+}
+.btn.gold{background:var(--accent)}
+.btn.light{background:#f0f1f4;color:#394456}
+.btn.danger{background:#fff0f0;color:#bd4a4a}
+.btn.small-btn{padding:6px 10px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.task{
+  background:white;border:1px solid var(--line);padding:14px;
+  border-radius:11px;display:flex;align-items:center;gap:11px;margin-bottom:9px;
+}
+.task.done .task-title{text-decoration:line-through;color:#a5aab3}
+.task-info{flex:1;min-width:0}
+.task-title{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.task-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.task input{width:17px;height:17px;accent-color:var(--green)}
+.form-card{background:white;padding:20px;border:1px solid var(--line);border-radius:15px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;color:#697487}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:9px;
+  padding:11px;background:#fafbfc;outline:none;color:var(--text);
+}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.full{grid-column:1/-1}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.ai-card{background:#17253a;color:white;border-radius:17px;padding:24px;margin-bottom:18px}
+.ai-card h2{margin:0 0 8px;font-size:20px}
+.ai-card p{font-size:13px;color:#c0cad7;line-height:1.8}
+.ai-result{background:white;color:var(--text);border-radius:12px;padding:18px;margin-top:16px;line-height:1.9;font-size:13px}
+.mobile-menu{display:none}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin:40px 0 15px}
+@media(max-width:800px){
+ .sidebar{width:65px;padding:20px 7px}
+ .logo{font-size:0;letter-spacing:0;margin:5px;text-align:center}
+ .logo:after{content:"M";font-size:23px}
+ .logo-sub,.nav-label{display:none}
+ .nav-btn{justify-content:center;font-size:0;padding:13px 5px}
+ .nav-btn span{font-size:19px}
+ .main{padding:22px 15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px}
+ .stat-value{font-size:25px}
+ .project-grid{grid-template-columns:1fr}
+ h1{font-size:22px}
+}
+@media(max-width:420px){
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .topbar{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">MY SPACE</div>
+  <div class="logo-sub">PERSONAL COMMAND CENTER</div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="dashboard"><span>⌂</span> 控制中心</button>
+  <button class="nav-btn" data-page="projects"><span>▦</span> 项目管理</button>
+  <button class="nav-btn" data-page="tasks"><span>☑</span> 任务中心</button>
+  <button class="nav-btn" data-page="today"><span>◷</span> 今日计划</button>
+  <div class="nav-label">PERSONAL</div>
+  <button class="nav-btn" data-page="life"><span>♡</span> 生活管理</button>
+  <button class="nav-btn" data-page="ai"><span>✧</span> AI 管家</button>
+  <button class="nav-btn" data-page="data"><span>▤</span> 数据中心</button>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div>
+    <h1 id="pageTitle">控制中心</h1>
+    <div class="subtitle" id="pageSubtitle">把重要的事情，一件一件做好。</div>
+  </div>
+  <div class="date" id="dateDisplay"></div>
+</header>
+
+<section class="section active" id="dashboard">
+  <div class="grid">
+    <div class="card"><div class="stat-label">进行中的项目</div><div class="stat-value" id="statProjects">0</div><div class="stat-note">PROJECTS</div></div>
+    <div class="card"><div class="stat-label">待完成任务</div><div class="stat-value" id="statTasks">0</div><div class="stat-note">PENDING TASKS</div></div>
+    <div class="card"><div class="stat-label">已经完成</div><div class="stat-value" id="statDone">0</div><div class="stat-note">COMPLETED</div></div>
+    <div class="card"><div class="stat-label">生活事务</div><div class="stat-value" id="statLife">0</div><div class="stat-note">LIFE ITEMS</div></div>
+  </div>
+  <div class="section-title">我的项目</div>
+  <div class="project-grid" id="dashProjects"></div>
+  <div class="section-title">今日待办</div>
+  <div id="dashTasks"></div>
+  <div class="actions"><button class="btn gold" onclick="showPage('tasks')">＋ 添加任务</button><button class="btn light" onclick="showPage('ai')">✧ AI 智能建议</button></div>
+</section>
+
+<section class="section" id="projects">
+  <div class="form-card">
+    <div class="section-title" style="margin-top:0">创建新项目</div>
+    <form id="projectForm" class="form-grid">
+      <div class="field"><label>项目名称</label><input id="projectName" required placeholder="例如：我的新项目"></div>
+      <div class="field"><label>项目状态</label><select id="projectStatus"><option>进行中</option><option>筹备中</option><option>暂停</option><option>已完成</option></select></div>
+      <div class="field full"><label>项目简介</label><input id="projectDesc" placeholder="简单描述项目目标"></div>
+      <div class="field"><label>项目目标日期</label><input id="projectDate" type="date"></div>
+      <div class="field"><label>项目分类</label><select id="projectCategory"><option>事业项目</option><option>个人项目</option><option>学习成长</option><option>其他</option></select></div>
+      <div class="full"><button class="btn gold">＋ 创建项目</button></div>
+    </form>
+  </div>
+  <div class="section-title">全部项目</div>
+  <div class="project-grid" id="allProjects"></div>
+</section>
+
+<section class="section" id="tasks">
+  <div class="form-card">
+    <div class="section-title" style="margin-top:0">创建任务</div>
+    <form id="taskForm" class="form-grid">
+      <div class="field full"><label>任务内容</label><input id="taskName" required placeholder="接下来需要完成什么？"></div>
+      <div class="field"><label>所属项目</label><select id="taskProject"></select></div>
+      <div class="field"><label>优先级</label><select id="taskPriority"><option>高</option><option selected>中</option><option>低</option></select></div>
+      <div class="field"><label>截止日期</label><input id="taskDate" type="date"></div>
+      <div class="field"><label>任务类型</label><select id="taskType"><option>项目任务</option><option>生活事务</option></select></div>
+      <div class="full"><button class="btn gold">＋ 添加任务</button></div>
+    </form>
+  </div>
+  <div class="section-title">全部任务</div>
+  <div class="actions" style="margin-bottom:15px">
+    <button class="btn light small-btn" onclick="taskFilter='all';renderTasks()">全部</button>
+    <button class="btn light small-btn" onclick="taskFilter='pending';renderTasks()">待完成</button>
+    <button class="btn light small-btn" onclick="taskFilter='done';renderTasks()">已完成</button>
+  </div>
+  <div id="allTasks"></div>
+</section>
+
+<section class="section" id="today">
+  <div class="card">
+    <div class="section-title" style="margin-top:0">今天的任务</div>
+    <p class="subtitle">把今天最重要的事情安排好，不必一次完成所有事情。</p>
+    <div id="todayTasks"></div>
+  </div>
+  <div class="section-title">今日完成情况</div>
+  <div class="card">
+    <div class="progress"><div class="progress-bar" id="todayProgress" style="width:0%"></div></div>
+    <div id="todayPercent" class="small">完成率：0%</div>
+  </div>
+</section>
+
+<section class="section" id="life">
+  <div class="form-card">
+    <div class="section-title" style="margin-top:0">添加生活事务</div>
+    <form id="lifeForm" class="form-grid">
+      <div class="field full"><label>事务内容</label><input id="lifeName" required placeholder="例如：购买生活用品"></div>
+      <div class="field"><label>日期</label><input type="date" id="lifeDate"></div>
+      <div class="field"><label>分类</label><select id="lifeCategory"><option>日常事务</option><option>购物</option><option>健康习惯</option><option>个人目标</option><option>其他</option></select></div>
+      <div class="full"><button class="btn gold">＋ 添加生活事务</button></div>
+    </form>
+  </div>
+  <div class="section-title">生活清单</div>
+  <div id="lifeList"></div>
+</section>
+
+<section class="section" id="ai">
+  <div class="ai-card">
+    <div style="font-size:28px">✧</div>
+    <h2>MY SPACE 智能管家</h2>
+    <p>了解你的项目进度，整理待办事项，帮助你找到下一步最值得做的事情。</p>
+    <button class="btn gold" onclick="analyze()">生成今日建议</button>
+    <div class="ai-result" id="aiResult">你好！我是你的 MY SPACE 智能管家。点击上方按钮，我将根据当前项目和任务生成建议。</div>
+  </div>
+  <div class="section-title">我的项目概况</div>
+  <div id="aiProjects"></div>
+  <p class="small">当前为本地规则分析版，不会将数据发送给 AI 服务。未来接入真正的 AI 模型后，可以实现更深入的分析和对话。</p>
+</section>
+
+<section class="section" id="data">
+  <div class="grid">
+    <div class="card"><div class="stat-label">项目总数</div><div class="stat-value" id="dataProjects">0</div></div>
+    <div class="card"><div class="stat-label">任务总数</div><div class="stat-value" id="dataTasks">0</div></div>
+    <div class="card"><div class="stat-label">任务完成率</div><div class="stat-value" id="dataRate">0%</div></div>
+    <div class="card"><div class="stat-label">生活事务</div><div class="stat-value" id="dataLife">0</div></div>
+  </div>
+  <div class="card">
+    <div class="section-title" style="margin-top:0">数据管理</div>
+    <p class="subtitle">建议定期导出备份，避免浏览器数据丢失。</p>
+    <div class="actions">
+      <button class="btn gold" onclick="exportData()">导出数据备份</button>
+      <button class="btn light" onclick="document.getElementById('importFile').click()">导入数据备份</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title" style="margin-top:0">数据存储说明</div>
+    <p class="subtitle">当前数据保存在本设备的浏览器本地存储中。清除浏览器数据、换设备或使用其他浏览器可能导致数据无法访问，请及时导出备份。</p>
+  </div>
+</section>
+
+<div class="footer">MY SPACE · YOUR LIFE, YOUR PROJECTS, YOUR SPACE</div>
+</main>
+</div>
+
+<script>
+const KEY="my_space_v1_data";
+const initial={
+ projects:[
+  {id:1,name:"PRIVATE 衣橱",desc:"个人衣物管理应用",status:"进行中",category:"个人项目",date:""},
+  {id:2,name:"POIUY SPACE",desc:"游戏平台及联机功能",status:"进行中",category:"个人项目",date:""},
+  {id:3,name:"AI情报站",desc:"AI资讯与自媒体品牌",status:"筹备中",category:"事业项目",date:""}
+ ],
+ tasks:[],life:[]
+};
+let data;
+try{
+ data=JSON.parse(localStorage.getItem(KEY))||initial;
+ if(!Array.isArray(data.projects)||!Array.isArray(data.tasks)||!Array.isArray(data.life))data=initial;
+}catch(e){data=initial}
+let taskFilter="all";
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString("sv-SE");
+const save=()=>{
+ try{localStorage.setItem(KEY,JSON.stringify(data))}
+ catch(e){alert("本地存储空间不足，请先导出备份。")}
+};
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const projectName=id=>data.projects.find(p=>p.id===id)?.name||"未指定项目";
+function showPage(page){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ $(page).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={dashboard:["控制中心","把重要的事情，一件一件做好。"],projects:["项目管理","管理你的每一个梦想与计划。"],tasks:["任务中心","所有任务，统一管理。"],today:["今日计划","专注今天，不必担心明天。"],life:["生活管理","工作之外，也要好好生活。"],ai:["AI 管家","让数据帮助你做出更好的决定。"],data:["数据中心","了解你的进度，保护你的数据。"]};
+ $("pageTitle").textContent=titles[page][0];
+ $("pageSubtitle").textContent=titles[page][1];
+ renderAll();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function progress(p){
+ const tasks=data.tasks.filter(t=>t.projectId===p.id&&t.type!=="生活事务");
+ return tasks.length?Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0;
+}
+function projectCard(p){
+ const pct=progress(p);
+ return `<div class="project-card">
+ <div class="project-head"><div><div class="project-name">${escapeHTML(p.name)}</div><div class="project-desc">${escapeHTML(p.desc)}</div></div><span class="tag">${escapeHTML(p.status)}</span></div>
+ <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+ <div class="small">任务完成率 ${pct}% · ${data.tasks.filter(t=>t.projectId===p.id&&t.done).length}/${data.tasks.filter(t=>t.projectId===p.id).length} 项完成</div>
+ <div class="actions"><button class="btn light small-btn" onclick="editProject(${p.id})">编辑</button><button class="btn light small-btn" onclick="showProjectTasks(${p.id})">查看任务</button><button class="btn danger small-btn" onclick="deleteProject(${p.id})">删除</button></div>
+ </div>`;
+}
+function taskHTML(t){
+ return `<div class="task ${t.done?"done":""}">
+ <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})">
+ <div class="task-info"><div class="task-title">${escapeHTML(t.name)}</div><div class="task-meta">${escapeHTML(t.type==="生活事务"?"生活事务":projectName(t.projectId))} · ${escapeHTML(t.date||"未设日期")} · ${escapeHTML(t.priority)}</div></div>
+ <button class="btn danger small-btn" onclick="deleteTask(${t.id})">删除</button>
+ </div>`;
+}
+function renderAll(){
+ renderDashboard();renderProjects();renderTasks();renderToday();renderLife();renderAI();renderStats();updateSelect();
+}
+function renderDashboard(){
+ $("statProjects").textContent=data.projects.filter(p=>p.status==="进行中").length;
+ $("statTasks").textContent=data.tasks.filter(t=>!t.done).length;
+ $("statDone").textContent=data.tasks.filter(t=>t.done).length;
+ $("statLife").textContent=data.life.filter(t=>!t.done).length;
+ $("dashProjects").innerHTML=data.projects.length?data.projects.map(projectCard).join(""):'<div class="empty">还没有项目</div>';
+ const ts=data.tasks.filter(t=>!t.done&&t.date===today()).slice(0,5);
+ $("dashTasks").innerHTML=ts.length?ts.map(taskHTML).join(""):'<div class="empty">今天没有安排任务，享受属于自己的时间吧。</div>';
+}
+function renderProjects(){
+ $("allProjects").innerHTML=data.projects.length?data.projects.map(projectCard).join(""):'<div class="empty">创建你的第一个项目吧。</div>';
+}
+function renderTasks(){
+ let list=data.tasks;
+ if(taskFilter==="pending")list=list.filter(t=>!t.done);
+ if(taskFilter==="done")list=list.filter(t=>t.done);
+ list=[...list].sort((a,b)=>Number(a.done)-Number(b.done));
+ $("allTasks").innerHTML=list.length?list.map(taskHTML).join(""):'<div class="empty">暂无任务，添加一项开始吧。</div>';
+}
+function renderToday(){
+ const list=data.tasks.filter(t=>t.date===today());
+ $("todayTasks").innerHTML=list.length?list.map(taskHTML).join(""):'<div class="empty">今天还没有安排任务。</div>';
+ const pct=list.length?Math.round(list.filter(t=>t.done).length/list.length*100):0;
+ $("todayProgress").style.width=pct+"%";
+ $("todayPercent").textContent="完成率："+pct+"%（"+list.filter(t=>t.done).length+"/"+list.length+"）";
+}
+function renderLife(){
+ const list=data.life;
+ $("lifeList").innerHTML=list.length?list.map(t=>`<div class="task ${t.done?"done":""}">
+ <input type="checkbox" ${t.done?"checked":""} onchange="toggleLife(${t.id})">
+ <div class="task-info"><div class="task-title">${escapeHTML(t.name)}</div><div class="task-meta">${escapeHTML(t.category)} · ${escapeHTML(t.date||"未设日期")}</div></div>
+ <button class="btn danger small-btn" onclick="deleteLife(${t.id})">删除</button></div>`).join(""):'<div class="empty">还没有生活事务，给生活留一点空间。</div>';
+}
+function renderAI(){
+ $("aiProjects").innerHTML=data.projects.length?data.projects.map(p=>`<div class="task"><div class="task-info"><div class="task-title">${escapeHTML(p.name)}</div><div class="task-meta">${escapeHTML(p.status)} · 任务完成率 ${progress(p)}%</div></div></div>`).join(""):'<div class="empty">暂无项目</div>';
+}
+function renderStats(){
+ const total=data.tasks.length,done=data.tasks.filter(t=>t.done).length;
+ $("dataProjects").textContent=data.projects.length;
+ $("dataTasks").textContent=total;
+ $("dataRate").textContent=total?Math.round(done/total*100)+"%":"0%";
+ $("dataLife").textContent=data.life.length;
+}
+function updateSelect(){
+ $("taskProject").innerHTML='<option value="">不指定项目</option>'+data.projects.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join("");
+}
+$("projectForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ data.projects.push({id:Date.now(),name:$("projectName").value.trim(),desc:$("projectDesc").value.trim(),status:$("projectStatus").value,category:$("projectCategory").value,date:$("projectDate").value});
+ save();e.target.reset();renderAll();alert("项目创建成功！");
+});
+$("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ data.tasks.push({id:Date.now(),name:$("taskName").value.trim(),projectId:Number($("taskProject").value)||null,priority:$("taskPriority").value,date:$("taskDate").value,type:$("taskType").value,done:false});
+ save();e.target.reset();renderAll();alert("任务添加成功！");
+});
+$("lifeForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ data.life.push({id:Date.now(),name:$("lifeName").value.trim(),date:$("lifeDate").value,category:$("lifeCategory").value,done:false});
+ save();e.target.reset();renderAll();alert("生活事务添加成功！");
+});
+function toggleTask(id){const t=data.tasks.find(t=>t.id===id);if(t)t.done=!t.done;save();renderAll()}
+function deleteTask(id){if(confirm("确定删除这项任务吗？")){data.tasks=data.tasks.filter(t=>t.id!==id);save();renderAll()}}
+function toggleLife(id){const t=data.life.find(t=>t.id===id);if(t)t.done=!t.done;save();renderAll()}
+function deleteLife(id){if(confirm("确定删除这项事务吗？")){data.life=data.life.filter(t=>t.id!==id);save();renderAll()}}
+function deleteProject(id){
+ if(!confirm("删除项目不会自动删除相关任务，确定继续吗？"))return;
+ data.projects=data.projects.filter(p=>p.id!==id);save();renderAll();
+}
+function editProject(id){
+ const p=data.projects.find(p=>p.id===id);if(!p)return;
+ const name=prompt("修改项目名称",p.name);if(name===null)return;
+ if(!name.trim())return alert("项目名称不能为空");
+ p.name=name.trim();
+ p.desc=prompt("修改项目简介",p.desc)??p.desc;
+ p.status=prompt("修改项目状态：进行中、筹备中、暂停、已完成",p.status)||p.status;
+ save();renderAll();
+}
+function showProjectTasks(id){
+ showPage("tasks");
+ const list=data.tasks.filter(t=>t.projectId===id);
+ $("allTasks").innerHTML=list.length?list.map(taskHTML).join(""):'<div class="empty">该项目暂时没有任务。</div>';
+}
+function analyze(){
+ const pending=data.tasks.filter(t=>!t.done);
+ const overdue=pending.filter(t=>t.date&&t.date<today());
+ const todayTasks=pending.filter(t=>t.date===today());
+ const high=pending.filter(t=>t.priority==="高");
+ const inactive=data.projects.filter(p=>p.status==="进行中"&&!data.tasks.some(t=>t.projectId===p.id&&!t.done));
+ let html=`<strong>你好！这是今天的管理分析。</strong><br><br>`;
+ html+=`目前你有 <strong>${data.projects.length}</strong> 个项目，<strong>${pending.length}</strong> 项待办任务。<br>`;
+ html+=`今天安排了 ${todayTasks.length} 项任务，其中 ${todayTasks.filter(t=>t.priority==="高").length} 项高优先级。<br><br>`;
+ if(overdue.length)html+=`<strong>⚠ 逾期提醒：</strong>你有 ${overdue.length} 项逾期任务，建议优先检查。<br><br>`;
+ if(high.length)html+=`<strong>★ 优先事项：</strong>${escapeHTML(high.slice(0,3).map(t=>t.name).join("、"))}。<br><br>`;
+ if(inactive.length)html+=`<strong>项目提醒：</strong>${escapeHTML(inactive.map(p=>p.name).join("、"))}暂时没有未完成任务，可以为它们安排下一步计划。<br><br>`;
+ if(!pending.length)html+="太棒了！目前没有待完成任务，可以考虑规划下一阶段目标。<br><br>";
+ html+="<strong>管家建议：</strong><br>1. 今天优先处理最重要的一至两项任务。<br>2. 给不同项目安排专属时间，避免频繁切换。<br>3. 留出休息时间，不要把所有时间都排满。";
+ $("aiResult").innerHTML=html;
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="MY_SPACE_backup_"+today()+".json";a.click();
+ URL.revokeObjectURL(url);
+}
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!Array.isArray(imported.projects)||!Array.isArray(imported.tasks)||!Array.isArray(imported.life))throw Error();
+  if(!confirm("导入备份将替换当前所有数据，确定继续吗？"))return;
+  data=imported;save();renderAll();alert("数据恢复成功！");
+ }catch(err){alert("文件格式不正确，无法导入。")}
+ e.target.value="";
+});
+$("dateDisplay").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+renderAll();
+</script>
+</body>
+</html>

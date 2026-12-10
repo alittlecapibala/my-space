@@ -580,9 +580,10 @@ renderAll();
     );
   }
 
-  / 扩展页面标题
+  
+  // 扩展页面标题
   const originalShowPage=showPage;
-  window.showPage=fun/ction(page){
+  window.showPage=function(page){
     originalShowPage(page);
     if(page==="membership"){
       $("pageTitle").textContent="会员中心";
@@ -590,12 +591,62 @@ renderAll();
     }
   };
 
-  window.showMembershipNotice=function(){
-    alert("高级会员正在开发中！正式开放后，你可以在这里了解权益并升级。当前不会产生任何费用。");
+  // MY SPACE 会员权限系统
+  const MEMBER_KEY="my_space_membership";
+  const memberFeatures={
+    basic:[
+      "项目管理",
+      "任务管理",
+      "今日计划",
+      "生活管理",
+      "基础 AI 分析",
+      "数据导入与导出"
+    ],
+    premium:[
+      "高级 AI 智能助手",
+      "深度项目分析",
+      "智能时间规划",
+      "进阶数据报告"
+    ]
   };
+
+  function getMemberLevel(){
+    // 当前版本默认所有用户均为免费版。
+    // 正式上线后由服务端验证会员身份。
+    return "free";
+  }
+
+  window.MYSPACE_MEMBER={
+    getLevel:getMemberLevel,
+    isPremium:function(){
+      return getMemberLevel()==="premium";
+    },
+    canUse:function(feature){
+      if(getMemberLevel()==="premium")return true;
+      return memberFeatures.basic.includes(feature);
+    },
+    getFeatures:function(){
+      return {
+        level:getMemberLevel(),
+        basic:[...memberFeatures.basic],
+        premium:[...memberFeatures.premium]
+      };
+    }
+  };
+
+  window.showMembershipNotice=function(){
+    alert(
+      "MY SPACE 高级会员正在开发中！\n\n"+
+      "未来将开放高级 AI 助手、深度项目分析、智能时间规划和进阶数据报告。\n\n"+
+      "目前你可以继续免费使用全部基础功能，不会产生任何费用。"
+    );
+  };
+
+  console.log("MY SPACE 会员权限系统已加载");
 })();
 </script>
 </body>
+
 
 </body>
 </html>

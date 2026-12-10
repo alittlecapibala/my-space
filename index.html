@@ -131,7 +131,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{display:
 </section>
 
 <section class="section" id="today">
-  <div class="card"><div class="section-title" style="margin-top:0">今天的任务</div><p class="subtitle">把今天最重要的事情安排好，不必一次完成所有事情。</p><div id="todayTasks"></div></div>
+  <div class="card"><div class="section-title" style="margin-top:0">今天的任务</div><p class="subtitle">把今天最重要的事情安排好，不必一次完成所有事情。</p><button class="btn gold" onclick="document.getElementById('taskDate').value=today();showPage('tasks');document.getElementById('taskName').focus()">＋ 添加今日计划</button><div id="todayTasks" style="margin-top:18px"></div></div>
   <div class="section-title">今日完成情况</div><div class="card"><div class="progress"><div class="progress-bar" id="todayProgress" style="width:0%"></div></div><div id="todayPercent" class="small">完成率：0%</div></div>
 </section>
 
@@ -247,7 +247,7 @@ function renderToday(){
   {name:"晚上 · 18:00–23:59",items:list.filter(t=>t.scheduledTime&&t.scheduledTime>="18:00")},
   {name:"其他时间",items:list.filter(t=>t.scheduledTime&&t.scheduledTime<"06:00")}
  ];
- $("todayTasks").innerHTML=list.length?groups.map(g=>{const items=[...g.items].sort((a,b)=>(a.scheduledTime||"").localeCompare(b.scheduledTime||""));return `<div class="section-title">${g.name} <span class="small">(${items.length})</span></div>${items.length?items.map(taskHTML).join(""):'<div class="small" style="padding:8px 0">暂无安排</div>'}`}).join(""):'<div class="empty">今天还没有安排任务。</div>';
+ $("todayTasks").innerHTML=groups.map(g=>{const items=[...g.items].sort((a,b)=>(a.scheduledTime||"").localeCompare(b.scheduledTime||""));return `<div class="section-title">${g.name} <span class="small">(${items.length})</span></div>${items.length?items.map(taskHTML).join(""):'<div class="small" style="padding:8px 0">暂无安排</div>'}`}).join("");
  const done=list.filter(t=>t.done).length,pct=list.length?Math.round(done/list.length*100):0;
  $("todayProgress").style.width=pct+"%";$("todayPercent").textContent="完成率："+pct+"%（"+done+"/"+list.length+"）";
 }

@@ -232,8 +232,45 @@ h1{font-size:26px;margin:0 0 7px}
     <button class="btn gold" onclick="analyze()">生成今日建议</button>
     <div class="ai-result" id="aiResult">你好！我是你的 MY SPACE 智能管家。点击上方按钮，我将根据当前项目和任务生成建议。</div>
   </div>
+  
+  <div class="section-title">高级 AI 助手 · PREMIUM</div>
+
+  <div class="card" style="border-color:#c8b18d;margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+      <div>
+        <div style="font-size:17px;font-weight:750">✧ MY SPACE 智能规划师</div>
+        <div class="small" style="margin-top:7px">让 AI 帮你分析项目、规划时间、发现问题。</div>
+      </div>
+      <span class="tag">高级会员</span>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="member-feature">
+        <span>智能项目诊断</span><span>PREMIUM</span>
+      </div>
+      <div class="member-feature">
+        <span>多项目优先级规划</span><span>PREMIUM</span>
+      </div>
+      <div class="member-feature">
+        <span>时间与效率分析</span><span>PREMIUM</span>
+      </div>
+      <div class="member-feature">
+        <span>个性化行动建议</span><span>PREMIUM</span>
+      </div>
+    </div>
+
+    <button class="btn gold" style="width:100%;margin-top:16px"
+      onclick="openPremiumAI()">
+      开启高级 AI 助手
+    </button>
+    <p class="small" style="margin-top:12px">
+      高级 AI 服务正在开发中，当前不会产生任何费用。
+    </p>
+  </div>
+
   <div class="section-title">我的项目概况</div>
   <div id="aiProjects"></div>
+
   <p class="small">当前为本地规则分析版，不会将数据发送给 AI 服务。未来接入真正的 AI 模型后，可以实现更深入的分析和对话。</p>
 </section>
 
@@ -632,6 +669,17 @@ renderAll();
         premium:[...memberFeatures.premium]
       };
     }
+  };
+
+  
+  window.openPremiumAI=function(){
+    if(!window.MYSPACE_MEMBER.isPremium()){
+      alert("这是高级会员专属功能！\n\n目前你使用的是免费基础版，高级 AI 助手即将开放。");
+      showPage("membership");
+      return;
+    }
+
+    alert("高级 AI 助手服务正在接入中，敬请期待！");
   };
 
   window.showMembershipNotice=function(){

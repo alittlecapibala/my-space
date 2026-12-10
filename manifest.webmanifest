@@ -1,14 +1,11 @@
 
 {
   "id": "./",
-  "name": "MY SPACE - 个人项目与生活管理中心",
+  "name": "MY SPACE",
   "short_name": "MY SPACE",
-  "description": "个人项目与生活管理中心，跨设备同步项目、任务与生活安排。",
-  "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#f4f5f7",
   "theme_color": "#101827",
   "icons": [

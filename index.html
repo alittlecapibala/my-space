@@ -696,5 +696,63 @@ renderAll();
 </body>
 
 
+<script>
+(function(){
+  const memberPage=document.getElementById("membership");
+  if(!memberPage || document.getElementById("premiumApplyForm"))return;
+
+  const card=document.createElement("div");
+  card.className="form-card";
+  card.style.marginTop="20px";
+
+  card.innerHTML=`
+    <div class="section-title" style="margin-top:0">
+      申请成为高级会员
+    </div>
+    <p class="subtitle" style="line-height:1.8">
+      对高级会员感兴趣？提交申请，正式开放时我们会联系你。
+    </p>
+
+    <form id="premiumApplyForm"
+      action="https://formsubmit.co/wonderful.capibala@gmail.com"
+      method="POST"
+      class="form-grid">
+
+      <input type="hidden" name="_subject"
+        value="MY SPACE 高级会员申请">
+
+      <input type="hidden" name="_template" value="table">
+
+      <div class="field">
+        <label>申请人称呼</label>
+        <input name="申请人称呼" required
+          placeholder="请输入你的称呼">
+      </div>
+
+      <div class="field">
+        <label>联系邮箱</label>
+        <input name="email" type="email" required
+          placeholder="请输入你的邮箱">
+      </div>
+
+      <div class="field full">
+        <label>申请说明</label>
+        <textarea name="申请说明" required
+          placeholder="简单介绍你希望使用哪些高级功能"></textarea>
+      </div>
+
+      <div class="full">
+        <button class="btn gold" type="submit">
+          提交会员申请
+        </button>
+      </div>
+    </form>
+  `;
+
+  memberPage.appendChild(card);
+})();
+</script>
+</body>
+
 </body>
 </html>

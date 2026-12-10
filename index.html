@@ -438,5 +438,164 @@ $("importFile").addEventListener("change",async e=>{
 $("dateDisplay").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
 renderAll();
 </script>
+  
+<style>
+/* MY SPACE 会员中心 */
+.member-banner{
+  background:linear-gradient(130deg,#17253a,#35445a);
+  color:white;border-radius:18px;padding:26px;margin-bottom:20px;
+}
+.member-banner h2{font-size:23px;margin:0 0 10px}
+.member-banner p{font-size:13px;color:#c5ceda;line-height:1.8}
+.member-level{
+  display:inline-block;background:#b69a70;color:white;
+  border-radius:20px;padding:7px 13px;font-size:12px;
+  margin-bottom:15px;
+}
+.member-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;margin-bottom:20px;
+}
+.member-card{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:20px;
+}
+.member-card h3{margin:0 0 12px;font-size:16px}
+.member-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.member-card ul{padding-left:18px;font-size:13px;line-height:2.2}
+.member-price{font-size:24px;font-weight:750;margin:15px 0}
+.member-note{
+  background:#f7f5f0;border-radius:12px;padding:15px;
+  font-size:12px;color:#89744f;line-height:1.8;margin-top:15px;
+}
+.member-feature{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.member-feature:last-child{border-bottom:0}
+.member-feature span:last-child{color:var(--green);white-space:nowrap}
+@media(max-width:600px){
+  .member-grid{grid-template-columns:1fr}
+}
+</style>
+
+<script>
+(function(){
+  // 添加会员中心导航
+  const nav=document.querySelector(".sidebar");
+  const dataNav=document.querySelector('[data-page="data"]');
+
+  if(!document.querySelector('[data-page="membership"]')){
+    const btn=document.createElement("button");
+    btn.className="nav-btn";
+    btn.dataset.page="membership";
+    btn.innerHTML="<span>♕</span> 会员中心";
+    dataNav.insertAdjacentElement("afterend",btn);
+    btn.addEventListener("click",()=>showPage("membership"));
+  }
+
+  // 创建会员中心页面
+  if(!$("membership")){
+    const section=document.createElement("section");
+    section.className="section";
+    section.id="membership";
+
+    section.innerHTML=`
+      <div class="member-banner">
+        <div class="member-level">FREE · 免费基础版</div>
+        <h2>让每一个目标，都有自己的空间。</h2>
+        <p>欢迎使用 MY SPACE。你目前正在使用免费基础版，可以使用核心项目与生活管理功能。</p>
+        <button class="btn gold" onclick="showMembershipNotice()">了解高级会员</button>
+      </div>
+
+      <div class="section-title">我的会员状态</div>
+      <div class="card">
+        <div class="member-feature">
+          <span>当前会员等级</span><strong>免费基础版</strong>
+        </div>
+        <div class="member-feature">
+          <span>会员状态</span><span>正常使用</span>
+        </div>
+        <div class="member-feature">
+          <span>核心管理功能</span><span>✓ 已开放</span>
+        </div>
+        <div class="member-feature">
+          <span>高级会员功能</span><span>尚未开放</span>
+        </div>
+      </div>
+
+      <div class="section-title">会员版本与权益</div>
+      <div class="member-grid">
+        <div class="member-card">
+          <span class="tag">FREE · 免费版</span>
+          <h3 style="margin-top:15px">基础版</h3>
+          <div class="member-price">免费</div>
+          <p>适合日常个人项目和生活事务管理。</p>
+          <ul>
+            <li>项目创建与管理</li>
+            <li>任务管理与今日计划</li>
+            <li>生活事务管理</li>
+            <li>基础 AI 管家分析</li>
+            <li>数据导入与导出</li>
+          </ul>
+          <button class="btn light" style="width:100%">当前使用版本</button>
+        </div>
+
+        <div class="member-card" style="border-color:#b69a70">
+          <span class="tag">PREMIUM · 高级会员</span>
+          <h3 style="margin-top:15px">高级会员</h3>
+          <div class="member-price">敬请期待</div>
+          <p>为希望更高效管理生活与事业的用户提供进阶能力。</p>
+          <ul>
+            <li>高级 AI 智能助手</li>
+            <li>深度项目分析与建议</li>
+            <li>进阶数据统计与报告</li>
+            <li>智能规划与效率分析</li>
+            <li>未来持续增加专属权益</li>
+          </ul>
+          <button class="btn gold" style="width:100%" onclick="showMembershipNotice()">即将开放</button>
+        </div>
+      </div>
+
+      <div class="section-title">我们的会员计划</div>
+      <div class="card">
+        <h3 style="margin-top:0">让基础功能始终触手可及</h3>
+        <p class="subtitle" style="line-height:2">
+          MY SPACE 将采用免费基础版 + 付费会员模式。
+          每个人都可以免费使用核心管理功能；
+          希望获得更强大 AI 能力和进阶服务的用户，
+          可以在未来选择升级会员。
+        </p>
+        <div class="member-note">
+          会员价格、支付方式和正式权益将在会员服务上线前公布。
+          当前页面仅展示会员规划，不会收取任何费用。
+        </div>
+      </div>
+    `;
+
+    document.querySelector("main.main").insertBefore(
+      section,
+      document.querySelector(".footer")
+    );
+  }
+
+  // 扩展页面标题
+  const originalShowPage=showPage;
+  window.showPage=function(page){
+    originalShowPage(page);
+    if(page==="membership"){
+      $("pageTitle").textContent="会员中心";
+      $("pageSubtitle").textContent="选择适合自己的管理体验。";
+    }
+  };
+
+  window.showMembershipNotice=function(){
+    alert("高级会员正在开发中！正式开放后，你可以在这里了解权益并升级。当前不会产生任何费用。");
+  };
+})();
+</script>
+</body>
+
 </body>
 </html>
